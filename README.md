@@ -6,10 +6,22 @@ A React portfolio with topic shortcuts and a chat interface. Replies are drawn f
 
 ```sh
 npm ci
+npm test
 npm run dev
 ```
 
-Edit the portfolio profile and chat replies in `src/profile.js`.
+Edit the portfolio profile and chat replies in `src/profile.js`. AI experience and the associated case studies are in `src/ai-experience.js`.
+
+## Résumé
+
+Edit `resume/resume.json` and regenerate both public downloads with the optional Python tooling:
+
+```sh
+python -m pip install -r resume/requirements.txt
+python resume/generate.py
+```
+
+The generator writes the PDF and editable DOCX to `public/`.
 
 ## GitHub Pages
 
