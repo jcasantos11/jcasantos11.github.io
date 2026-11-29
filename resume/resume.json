@@ -1,0 +1,87 @@
+{
+  "name": "Jose Carlos Santos",
+  "headline": "Senior Full-Stack Software Engineer | AI-Assisted Development & Automation",
+  "contact": "Cainta, Rizal, Philippines | jcasantos11@gmail.com | jcasantos11.github.io",
+  "summary": "Senior full-stack software engineer with 5+ years of experience designing and maintaining business-critical web applications, internal systems, and eCommerce solutions for organizations in the Philippines, Australia, the United States, and the United Kingdom. Experienced in Laravel, PHP, database architecture, and integrations. Uses OpenAI Codex, Claude Code, and ChatGPT for implementation planning, development, technical diagnostics, and workflow automation planning. Owns architecture, business logic, implementation decisions, and code quality with human-supervised review, security validation, and testing.",
+  "skills": [
+    [
+      "Backend and systems",
+      "PHP, Laravel, Filament, Livewire, database design, MySQL, PostgreSQL, MSSQL, .NET Core, API integrations, business process automation"
+    ],
+    [
+      "Frontend and commerce",
+      "JavaScript, HTML, CSS, Tailwind CSS, Vue.js, Nuxt.js, WordPress, WooCommerce, Shopify Liquid, HubSpot/HubL"
+    ],
+    [
+      "Engineering and operations",
+      "PHPUnit, Git, Linux, cPanel, WP Engine, hosting administration, performance optimization, troubleshooting, deployments"
+    ],
+    [
+      "Analytics and tools",
+      "GA4, Google Tag Manager, PageSpeed Insights, Figma, Ahrefs, SEMrush"
+    ],
+    [
+      "AI-Assisted Software Engineering",
+      "OpenAI Codex, Claude Code, ChatGPT, supervised agentic development, prompt and context engineering, codebase analysis, implementation planning, code generation and refactoring, technical audits, log analysis, root-cause investigation, workflow automation planning, technical documentation, human code review and validation"
+    ]
+  ],
+  "roles": [
+    {
+      "heading": "WordPress Developer | Gold Coast Websites / Q Digital — Australia (Remote) | Oct 2025–Nov 2026",
+      "bullets": [
+        "Delivered responsive production WordPress websites, translating client requirements into implemented pages, features, and integrations.",
+        "Customized WordPress and WooCommerce functionality; troubleshot performance and cross-device issues, managed deployments and quality checks.",
+        "Integrated analytics and SEO tooling including GA4, Ahrefs, SEMrush, and PageSpeed Insights."
+      ]
+    },
+    {
+      "heading": "Web Optimization & Content Organization | Kotis Design — USA (Remote) | Nov 2024–Oct 2025",
+      "bullets": [
+        "Owned maintenance, performance troubleshooting, security updates, and optimization of the organization’s primary WordPress website.",
+        "Led migration to Elementor to improve content-management and development workflows; built reusable HubSpot modules, forms, and automation assets.",
+        "Supported Shopify storefront improvements, integrations, and responsive, accessible page delivery."
+      ]
+    },
+    {
+      "heading": "Project Consultant / Software Engineer | SABInc — Philippines | Apr 2022–Oct 2024",
+      "bullets": [
+        "Independently architected and developed Laravel-based internal applications serving approximately 50 users; owned database schemas, application architecture, and business logic.",
+        "Built operational systems spanning fleet management, HR, payroll, logistics, billing, and cheque management.",
+        "Developed a fleet management solution that reduced repair and maintenance costs by 15%.",
+        "Engineered an HRIS/payroll system that reduced administrative workload by 40% through digitized workflows.",
+        "Worked with operational stakeholders on requirements, implementation, maintenance, training, and troubleshooting."
+      ]
+    },
+    {
+      "heading": "Shopify Developer | Novanude.com — Philippines | Feb 2023–Jul 2024",
+      "bullets": [
+        "Developed Shopify Liquid, HTML, CSS, and JavaScript storefront features, improving reported site performance by 25%.",
+        "Integrated GA4, Hotjar, Klaviyo, and Meta Business Suite; supported a reported 15% increase in user engagement."
+      ]
+    },
+    {
+      "heading": "WordPress Developer & Social Media Administrator | Pinoypubliko.com — Philippines | Mar 2021–Apr 2024",
+      "bullets": [
+        "Maintained WordPress content, responsive layouts, site updates, and GA4/Meta Business Suite reporting."
+      ]
+    },
+    {
+      "heading": "Project Consultant | TrustMix.io — UK (Remote) | Nov 2021–Feb 2022",
+      "bullets": [
+        "Implemented responsive Vue.js/Nuxt.js interfaces in an environment using .NET Core and MSSQL."
+      ]
+    },
+    {
+      "heading": ".NET Developer | PSI — Philippines | Mar 2019–Jan 2020",
+      "bullets": [
+        "Developed and tested Xamarin mobile applications and supporting web services; coordinated on requirements and issue resolution."
+      ]
+    }
+  ],
+  "project": "Philippine Constructors Association website (philippineconstructors.org) — Developed the organization’s website.",
+  "education": [
+    "BS Information Technology — Mapua University (2014–2018), Java specialization",
+    "BS Computer Science — Mapua Institute of Technology (2006–2011), UNIX administration specialization",
+    "Lean Six Sigma Yellow Belt and White Belt (Oct 2025) | Languages: English, Tagalog"
+  ]
+}

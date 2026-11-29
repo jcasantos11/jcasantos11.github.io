@@ -1008,3 +1008,12 @@ button:disabled { cursor: default; }
     text-align: left;
   }
 }
+
+.welcome .welcome-role { margin: 12px 0 0; color: var(--accent); font-weight: 700; }
+.engineering-workflow { margin-top: 1rem; }
+.engineering-workflow h3 { margin: 0 0 8px; font-size: 1rem; }
+.engineering-workflow ol { margin: 0; padding-inline-start: 1.5rem; }
+.engineering-workflow li { padding: 5px 0; color: var(--body-text); }
+.engineering-workflow li::marker { color: var(--accent); font-weight: 700; }
+.case-status { width: fit-content; padding: 4px 9px; border-radius: 7px; color: var(--accent); background: var(--accent-surface); font-size: .875rem; }
+.case-link-status { color: var(--muted); }
