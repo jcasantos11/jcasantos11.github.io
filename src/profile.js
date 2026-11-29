@@ -1,3 +1,4 @@
+import { aiCaseStudies, aiExperienceTopic } from './ai-experience.js'
 import { caseStudies } from './case-studies.js'
 import { websites } from './websites.js'
 
@@ -5,10 +6,13 @@ export const profile = {
   name: 'Jose Carlos Santos',
   firstName: 'JC',
   initials: 'JC',
-  role: 'Senior Software Engineer',
+  role: 'Senior Full-Stack Software Engineer',
+  specialization: 'AI-Assisted Development & Automation',
+  documentTitle: 'Jose Carlos Santos | Senior Full-Stack Software Engineer',
   location: 'Cainta, Rizal, Philippines',
   email: 'jcasantos11@gmail.com',
   resume: 'JC_Santos_Resume.pdf',
+  resumeDocx: 'JC_Santos_Resume.docx',
 }
 
 export const workEmailHref = `mailto:${profile.email}?subject=${encodeURIComponent('Let’s build something together')}`
@@ -20,7 +24,7 @@ export const topics = [
     prompt: 'Tell me about yourself',
     description: 'Background and what I do',
     keywords: /\b(?:about (?:you|jc)\b|yourself|background|intro(?:duction)?|location|where (?:are you|is jc) (?:from|based)|who (?:are you|is jc))\b|^(?:hi|hello|hey)[.!?]*$/i,
-    summary: 'I’m Jose Carlos Santos, a senior software engineer based in the Philippines. I build full-stack web applications, internal business systems, and eCommerce sites. My work spans PHP and Laravel development, WordPress, Shopify, and integrations for organizations in the Philippines, Australia, the United States, and the United Kingdom.',
+    summary: 'I’m Jose Carlos Santos, a senior full-stack software engineer based in the Philippines. I use AI-assisted development for planning, troubleshooting, and automation under my own engineering review. I build full-stack web applications, internal business systems, and eCommerce sites. My work spans PHP and Laravel development, WordPress, Shopify, and integrations for organizations in the Philippines, Australia, the United States, and the United Kingdom.',
   },
   {
     id: 'experience',
@@ -39,6 +43,7 @@ export const topics = [
       ['PSI · Mar 2019–Jan 2020', '.NET Developer. Developed and tested Xamarin mobile applications and supporting web services.'],
     ],
   },
+  aiExperienceTopic,
   {
     id: 'projects',
     label: 'Projects',
@@ -52,7 +57,7 @@ export const topics = [
       ['Philippine Constructors Association', 'Developed the organization’s website.'],
       ['Pinoypubliko', 'Worked on this WordPress news and multimedia site, including responsive layouts, site updates, and analytics. The site achieved a reported score of 100 in Google PageSpeed Insights.'],
     ],
-    caseStudies,
+    caseStudies: [...caseStudies, ...aiCaseStudies],
     links: [
       ['Philippine Constructors Association website', 'https://philippineconstructors.org/'],
       ['Pinoypubliko website', 'https://pinoy-publiko.com/'],
@@ -75,10 +80,11 @@ export const topics = [
     keywords: /skills?|tools|technical|framework|stack|languages?|technolog|laravel|php|wordpress|shopify|vue|nuxt|hubspot|codex|claude|database/i,
     summary: 'My core stack is PHP and Laravel. I also build WordPress and Shopify sites and handle integrations, testing, performance troubleshooting, and deployments.',
     details: [
-      ['Backend and data', 'PHP, Laravel, Filament, Livewire, MySQL, PostgreSQL, MSSQL, .NET Core, and API integrations.'],
+      ['Backend and data', 'Database design, PHP, Laravel, Filament, Livewire, MySQL, PostgreSQL, MSSQL, .NET Core, and API integrations.'],
       ['Frontend and commerce', 'JavaScript, HTML, CSS, Tailwind CSS, Vue.js, Nuxt.js, WordPress, WooCommerce, Shopify Liquid, and HubSpot/HubL.'],
       ['Engineering and operations', 'PHPUnit, Git, Linux, cPanel, WP Engine, hosting administration, and performance optimization.'],
-      ['Analytics and development tools', 'GA4, Google Tag Manager, PageSpeed Insights, Figma, Ahrefs, SEMrush, OpenAI Codex, and Claude Code.'],
+      ['Analytics and development tools', 'GA4, Google Tag Manager, PageSpeed Insights, Figma, Ahrefs, and SEMrush.'],
+      ['AI-Assisted Engineering', 'OpenAI Codex, Claude Code, and ChatGPT for agentic development, prompt and context engineering, codebase analysis, implementation planning, refactoring, diagnostics, documentation, workflow automation planning, and human-supervised review and validation.'],
     ],
   },
   {
@@ -163,8 +169,8 @@ export const faqTopics = [
     label: 'Résumé',
     prompt: 'Can I download your résumé?',
     keywords: /\b(?:download|send|share|see|view|copy|pdf)\b.*\b(?:r[eé]sum[eé]|cv)\b|\b(?:r[eé]sum[eé]|cv)\b.*\b(?:download|pdf)\b|^(?:your )?(?:r[eé]sum[eé]|cv)[?.!]*$/i,
-    summary: 'My résumé covers my work history, technical skills, and education. You can download the PDF from the header or open it here.',
-    links: [['Open résumé PDF', `./${profile.resume}`]],
+    summary: 'My résumé covers my work history, technical skills, and education. Choose the PDF or editable Word version below.',
+    links: [['Download résumé PDF', `./${profile.resume}`], ['Download editable résumé (DOCX)', `./${profile.resumeDocx}`]],
   },
   {
     id: 'availability',
@@ -236,6 +242,8 @@ const searchableTopics = [...topics.slice(1), topics[0]]
 
 export function findAnswerTopic(question) {
   const text = question.trim().normalize('NFD').replace(/\p{M}/gu, '').replace(/[‘’]/g, "'")
+  if (aiExperienceTopic.keywords.test(text)) return aiExperienceTopic
+
   const faq = faqTopics.find(topic => topic.keywords.test(text))
   if (faq) return faq
 

@@ -2,15 +2,16 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import {
-  ArrowLeft, ArrowUp, BriefcaseBusiness, ChevronRight, CircleHelp, CodeXml, FolderOpen, Globe, GraduationCap, Mail, MailOpen, MapPin, Menu, Moon, PanelLeftClose, PanelLeftOpen, FileDown, Sun, ChevronUp,
+  ArrowLeft, ArrowUp, BriefcaseBusiness, ChevronRight, CircleHelp, CodeXml, Bot, FolderOpen, Globe, GraduationCap, Mail, MailOpen, MapPin, Menu, Moon, PanelLeftClose, PanelLeftOpen, FileDown, Sun, ChevronUp,
   MessageCircle, PenLine, Plus, Sparkles, UserRound, X,
 } from 'lucide-react'
 import { faqTopics, findAnswerTopic, profile, topics, workEmailHref } from './profile'
 import { caseStudies } from './case-studies'
+import { aiCaseStudies } from './ai-experience'
 import { getSuggestions } from './suggestions'
 import './styles.css'
 
-const icons = { about: UserRound, experience: BriefcaseBusiness, projects: FolderOpen, websites: Globe, skills: CodeXml, education: GraduationCap, contact: Mail }
+const icons = { ai: Bot, about: UserRound, experience: BriefcaseBusiness, projects: FolderOpen, websites: Globe, skills: CodeXml, education: GraduationCap, contact: Mail }
 
 function TopicIcon({ id, size }) {
   const Icon = icons[id]
@@ -34,7 +35,7 @@ function initialTheme() {
 const caseStudyHref = study => `#projects/${study.slug}`
 
 function currentCaseStudy() {
-  return caseStudies.find(study => caseStudyHref(study) === window.location.hash)
+  return [...caseStudies, ...aiCaseStudies].find(study => caseStudyHref(study) === window.location.hash)
 }
 
 function FeaturedMetric({ metric, ready }) {
@@ -96,8 +97,9 @@ function CaseStudy({ study, headingRef }) {
     <article className="case-study content-width">
       <a className="case-link" href="#"><ArrowLeft size={16} aria-hidden="true" /> Back to portfolio chat</a>
       <p className="case-context">{study.context}</p>
+      {study.status && <p className="case-status">{study.status}</p>}
       <h1 ref={headingRef} tabIndex={-1}>{study.name}</h1>
-      <p className="case-outcome"><strong>{study.metric}</strong> {study.outcome}</p>
+      {study.metric && <p className="case-outcome"><strong>{study.metric}</strong> {study.outcome}</p>}
       {imageUrl && (
         <>
           <button
@@ -128,8 +130,8 @@ function CaseStudy({ study, headingRef }) {
       )}
       <section><h2>Problem</h2><p>{study.problem}</p></section>
       <section><h2>My role</h2><p>{study.role}</p></section>
-      <section><h2>What I built</h2><p>{study.implementation}</p></section>
-      <section><h2>Result</h2><p>{study.result}</p></section>
+      <section><h2>{study.status ? 'Approach' : 'What I built'}</h2><p>{study.implementation}</p></section>
+      <section><h2>{study.status ? 'Scope and status' : 'Result'}</h2><p>{study.result}</p></section>
       {study.links && <ul className="answer-links">{study.links.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>}
     </article>
   )
@@ -462,7 +464,7 @@ function App() {
   }, [])
 
   useEffect(() => {
-    document.title = study ? `${study.name} | Jose Carlos Santos` : 'Jose Carlos Santos | Software Engineering Portfolio'
+    document.title = study ? `${study.name} | ${profile.name}` : profile.documentTitle
     if (study) {
       followReply.current = false
       studyHeading.current?.focus({ preventScroll: true })
@@ -738,7 +740,8 @@ function App() {
                   <span className="hero-emblem"><span className="hero-icon"><Sparkles size={33} strokeWidth={1.65} /></span></span>
                 </div>
                 <h1 id="welcome-title">Hi, I’m <span>{profile.firstName}.</span></h1>
-                <p>Welcome to my interactive portfolio. Ask me about my work,<br className="desktop-break" /> experience, or the tools I use.</p>
+                <p className="welcome-role">{profile.role}<br />{profile.specialization}</p>
+                <p>I combine full-stack engineering, software architecture, and AI-assisted development to build maintainable business applications and streamline workflows.</p>
                 <WorkEmailLink href={workEmailHref}>Work with me</WorkEmailLink>
                 <section className="featured-projects" aria-labelledby="featured-heading">
                   <h2 id="featured-heading">Featured projects</h2>
@@ -819,13 +822,19 @@ function App() {
                                 </dl>
                               )}
                               {topic?.websites?.length > 0 && <WebsiteShowcase websites={topic.websites} />}
+                              {topic?.workflow && (
+                                <section className="engineering-workflow">
+                                  <h3>How I work</h3>
+                                  <ol>{topic.workflow.map(step => <li key={step}>{step}</li>)}</ol>
+                                </section>
+                              )}
                               {topic?.caseStudies?.length > 0 && (
-                                <ul className="answer-links">{topic.caseStudies.map(item => <li key={item.slug}><a href={caseStudyHref(item)}>{item.name} case study</a></li>)}</ul>
+                                <ul className="answer-links">{topic.caseStudies.map(item => <li key={item.slug}><a href={caseStudyHref(item)}>{item.name}{item.status ? <small className="case-link-status"> · {item.status}</small> : ' case study'}</a></li>)}</ul>
                               )}
                               {topic?.action && (
                                 <WorkEmailLink href={topic.action.href} contact>{topic.action.label}</WorkEmailLink>
                               )}
-                              {topic?.links && <ul className="answer-links">{topic.links.map(([label, href]) => <li key={href}><a href={href}>{label}</a></li>)}</ul>}
+                              {topic?.links && <ul className="answer-links">{topic.links.map(([label, href]) => <li key={href}><a href={href} download={[profile.resume, profile.resumeDocx].some(file => href === `./${file}`)}>{label}</a></li>)}</ul>}
                             </div>
                           </div>
                         )}
