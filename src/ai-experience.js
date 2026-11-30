@@ -2,6 +2,9 @@ export const aiCaseStudies = [
   {
     slug: 'iconomni',
     name: 'Iconomni',
+    image: 'iconomni-concept.webp',
+    imageAlt: 'Iconomni concept preview showing a searchable icon grid, with Sparkles selected and export options for SVG, PNG, and animated icons',
+    imageCaption: 'Concept preview of the icon library and export panel.',
     status: 'Planning / in development',
     context: 'Open iconography platform concept',
     problem: 'Make icons easy to discover and reuse across different web frameworks and application stacks.',
@@ -12,6 +15,9 @@ export const aiCaseStudies = [
   {
     slug: 'smart-grocery-inventory',
     name: 'Smart Grocery Inventory',
+    image: 'smart-grocery-concept.webp',
+    imageAlt: 'Smart Grocery Inventory concept preview showing pantry stock and receipt confirmation with sample prices in Philippine pesos',
+    imageCaption: 'Concept preview of pantry tracking and receipt review with sample data.',
     status: 'Planning',
     context: 'Mobile app concept for the Philippines, with Southeast Asia as a later target',
     problem: 'Help households keep track of what they already have, plan purchases, and compare grocery prices.',
