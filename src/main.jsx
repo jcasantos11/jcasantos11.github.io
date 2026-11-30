@@ -91,6 +91,7 @@ function FeaturedMetric({ metric, ready }) {
 
 function CaseStudy({ study, headingRef }) {
   const imageDialog = useRef(null)
+  const imageLabel = study.imageCaption ? 'concept preview' : 'screenshot'
   const imageUrl = study.image && `${import.meta.env.BASE_URL}images/${study.image}`
 
   return (
@@ -106,22 +107,23 @@ function CaseStudy({ study, headingRef }) {
             type="button"
             className="case-image"
             aria-haspopup="dialog"
-            aria-label={`Enlarge screenshot: ${study.imageAlt}`}
+            aria-label={`Enlarge ${imageLabel}: ${study.imageAlt}`}
             onClick={() => imageDialog.current.showModal()}
           >
             <img src={imageUrl} alt={study.imageAlt} />
           </button>
+          {study.imageCaption && <p className="case-image-caption">{study.imageCaption}</p>}
           <dialog
             ref={imageDialog}
             className="case-image-dialog"
-            aria-label="Case study screenshot"
+            aria-label={`Case study ${imageLabel}`}
             onClick={event => {
               if (event.target === event.currentTarget) event.currentTarget.close()
             }}
           >
             <div className="case-image-panel">
               <div className="case-image-toolbar">
-                <button type="button" className="icon-button" aria-label="Close screenshot" onClick={() => imageDialog.current.close()}><X size={18} /></button>
+                <button type="button" className="icon-button" aria-label={`Close ${imageLabel}`} onClick={() => imageDialog.current.close()}><X size={18} /></button>
               </div>
               <img src={imageUrl} alt={study.imageAlt} />
             </div>

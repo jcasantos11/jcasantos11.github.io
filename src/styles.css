@@ -1017,3 +1017,9 @@ button:disabled { cursor: default; }
 .engineering-workflow li::marker { color: var(--accent); font-weight: 700; }
 .case-status { width: fit-content; padding: 4px 9px; border-radius: 7px; color: var(--accent); background: var(--accent-surface); font-size: .875rem; }
 .case-link-status { color: var(--muted); }
+
+.case-image-caption {
+  margin: 0.65rem 0 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
