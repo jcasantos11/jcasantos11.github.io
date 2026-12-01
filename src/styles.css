@@ -660,6 +660,37 @@ button:disabled { cursor: default; }
   }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  :is(.suggestion, .sidebar nav button):is(:hover, :focus-visible) .topic-icon[data-topic="ai"] {
+    > svg { animation: topic-ai-tilt 760ms ease-in-out; }
+
+    /* The Lucide Bot's first path is the antenna, and its last two are the eyes. */
+    > svg > path:first-child { animation: topic-ai-antenna 760ms ease-in-out; }
+    > svg > path:nth-last-child(-n+2) { animation: topic-ai-eyes 760ms ease-in-out; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.suggestion, .sidebar nav button):is(:hover, :focus-visible) .topic-icon[data-topic="ai"] > svg {
+    filter: drop-shadow(0 0 4px var(--accent));
+  }
+}
+
+@keyframes topic-ai-tilt {
+  0%, 82%, 100% { transform: rotate(0); }
+  24%, 58% { transform: rotate(-13deg); }
+}
+
+@keyframes topic-ai-antenna {
+  0%, 28%, 44%, 62%, 100% { stroke: currentColor; filter: none; }
+  36%, 54% { stroke: var(--accent); filter: drop-shadow(0 0 2px var(--accent)); }
+}
+
+@keyframes topic-ai-eyes {
+  0%, 69%, 100% { stroke: currentColor; filter: none; }
+  83% { stroke: var(--accent); filter: drop-shadow(0 0 2px var(--accent)); }
+}
+
 @keyframes topic-glance {
   0%, 100% { transform: translate(0, 0); }
   28% { transform: translate(3px, -1px); }
