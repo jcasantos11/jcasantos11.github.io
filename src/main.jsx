@@ -2,10 +2,10 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { createRoot } from 'react-dom/client'
 import {
-  ArrowLeft, ArrowUp, BriefcaseBusiness, ChevronRight, CircleHelp, CodeXml, Bot, FolderOpen, Globe, GraduationCap, Mail, MailOpen, MapPin, Menu, Moon, PanelLeftClose, PanelLeftOpen, FileDown, Sun, ChevronUp,
+  ArrowLeft, ArrowUp, BriefcaseBusiness, ChevronRight, CircleHelp, CodeXml, Bot, FolderOpen, Globe, GraduationCap, Mail, MailOpen, MapPin, Menu, Moon, PanelLeftClose, PanelLeftOpen, Phone, FileDown, Sun, ChevronUp,
   MessageCircle, PenLine, Plus, Sparkles, UserRound, X,
 } from 'lucide-react'
-import { faqTopics, findAnswerTopic, profile, topics, workEmailHref } from './profile'
+import { faqTopics, findAnswerTopic, phoneHref, profile, topics, workEmailHref } from './profile'
 import { caseStudies } from './case-studies'
 import { aiCaseStudies } from './ai-experience'
 import { getSuggestions } from './suggestions'
@@ -679,6 +679,7 @@ function App() {
           <div className="profile-details">
             <p><MapPin size={16} aria-hidden="true" />{profile.location}</p>
             <a href={`mailto:${profile.email}`}><Mail size={16} aria-hidden="true" />{profile.email}</a>
+            <a href={phoneHref}><Phone size={16} aria-hidden="true" />{profile.phone}</a>
           </div>
         </details>
       </aside>
