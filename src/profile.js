@@ -11,9 +11,12 @@ export const profile = {
   documentTitle: 'Jose Carlos Santos | Senior Full-Stack Software Engineer',
   location: 'Cainta, Rizal, Philippines',
   email: 'jcasantos11@gmail.com',
+  phone: '+639063509436',
   resume: 'JC_Santos_Resume.pdf',
   resumeDocx: 'JC_Santos_Resume.docx',
 }
+
+export const phoneHref = `tel:${profile.phone}`
 
 export const workEmailHref = `mailto:${profile.email}?subject=${encodeURIComponent('Let’s build something together')}`
 
@@ -105,9 +108,10 @@ export const topics = [
     heading: 'Let’s work together',
     prompt: 'How can I get in touch?',
     description: 'Contact details and links',
-    keywords: /contact|email|reach|get in touch|hire/i,
+    keywords: /contact|email|reach|get in touch|hire|\b(?:phone number|mobile number|cell number|your phone|your number)\b|\bcall you\b/i,
     summary: 'I’d love to hear what you’re working on. If you’re hiring a software engineer, building a Laravel app, or improving a WordPress or Shopify site, tell me a little about the role or project and what you’d like to accomplish.',
     action: { label: 'Start a conversation', href: workEmailHref },
+    links: [[`Call ${profile.phone}`, phoneHref]],
   },
 ]
 
